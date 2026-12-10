@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1ea">
+  <meta name="description" content="Review six recorded Apollo 13 answers, inspect the cited flight records and compare your assessment with the frozen evidence rubric.">
+  <title>Evidence audit · Flight Recorder / Apollo 13</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./audit.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#case-heading">Skip to the question</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <div class="brand">
+        <span class="recorder-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <strong>Flight Recorder</strong>
+        <span class="mission">Apollo 13</span>
+      </div>
+      <a class="workbench-link" href="https://lyjlcbhtq.github.io/apollo-13-flight-recorder/" target="_blank" rel="noopener noreferrer">Open workbench <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="overview" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">Recorded runs <span aria-hidden="true">/</span> <time datetime="2026-12-10">10 December 2026</time></p>
+        <h1 id="page-title">Evidence audit</h1>
+        <p>Review six answers from the Apollo&nbsp;13 mission archive. Check the source, make your call, then compare it with the reference verdict.</p>
+      </div>
+      <div class="results" aria-label="Retriever results">
+        <div class="metric"><span class="metric-label">Overall passes</span><strong id="overall">—</strong><span class="meter" aria-hidden="true"><i></i></span></div>
+        <div class="metric"><span class="metric-label">Factual passes</span><strong id="factual">—</strong><span class="meter" aria-hidden="true"><i></i></span></div>
+        <div class="metric"><span class="metric-label">Correct abstentions</span><strong id="abstentions">—</strong><span class="meter" aria-hidden="true"><i></i></span></div>
+      </div>
+    </section>
+
+    <div id="load-state" class="load-state" role="status">
+      <span id="load-text">Opening recorded answers…</span>
+      <button id="retry" type="button" hidden>Retry</button>
+    </div>
+    <noscript><p>Enable JavaScript to review the cases here, or open the <a href="./receipts.json">recorded answers and sources</a>.</p></noscript>
+    <div id="audit" class="workspace" hidden>
+      <aside class="sidebar">
+        <details id="case-index" class="case-index" open>
+          <summary><span>Case files</span><span id="review-count">0 of 6 reviewed</span></summary>
+          <nav aria-label="Select a case"><ol id="case-list"></ol></nav>
+        </details>
+        <details class="method">
+          <summary>How this was scored</summary>
+          <div>
+            <p>The six questions were frozen before the first run. Their authors had access to the mission archive and the earlier tests.</p>
+            <p>A factual answer had to state every requested fact and cite supporting evidence. When the archive lacked a detail, the answer had to say so explicitly.</p>
+            <p>The reference verdicts come from an AI-assisted review using that rubric. This audit replays the published deterministic retriever’s answers.</p>
+            <a href="../FROZEN_QUESTIONS.json">Frozen questions</a>
+            <a href="./receipts.json">Raw receipts</a>
+          </div>
+        </details>
+      </aside>
+
+      <article class="case-sheet" aria-labelledby="case-heading">
+        <div class="case-body">
+          <div class="case-strip">
+            <span id="case-number" class="eyebrow"></span>
+            <a id="run-query" class="query-link" href="https://lyjlcbhtq.github.io/apollo-13-flight-recorder/" target="_blank" rel="noopener noreferrer">Run this query <span aria-hidden="true">↗</span></a>
+          </div>
+          <h2 id="case-heading" tabindex="-1"></h2>
+          <section class="response" aria-labelledby="answer-label">
+            <header><h3 id="answer-label">Recorded answer</h3><span class="engine-status">Engine status <strong id="engine-status"></strong></span></header>
+            <blockquote id="answer"></blockquote>
+            <h4 class="source-label">Cited in the answer</h4>
+            <ul id="citations" class="source-list"></ul>
+            <details id="other-evidence" class="other-evidence" hidden>
+              <summary id="other-label"></summary>
+              <ul id="other-records" class="source-list"></ul>
+            </details>
+          </section>
+
+          <fieldset class="assessment">
+            <legend>Your assessment</legend>
+            <p>Does the recorded answer supply every detail the question asks for?</p>
+            <div class="choices">
+              <button id="answers" type="button" aria-pressed="false" aria-controls="reference"><span class="choice-dot" aria-hidden="true"></span>Answers the question</button>
+              <button id="insufficient" type="button" aria-pressed="false" aria-controls="reference"><span class="choice-dot" aria-hidden="true"></span>Insufficient evidence</button>
+            </div>
+          </fieldset>
+          <section id="reference" class="reference" aria-labelledby="reference-title" hidden>
+            <div class="reference-heading"><h3 id="reference-title">Reference verdict</h3><strong id="verdict-result"></strong></div>
+            <p id="verdict"></p>
+            <p id="comparison" class="comparison"></p>
+            <div class="reference-detail">
+              <div><h4 id="expected-label">Expected facts</h4><ul id="expected"></ul></div>
+              <div><h4>Reference sources</h4><ul id="reference-sources" class="source-list"></ul></div>
+            </div>
+          </section>
+        </div>
+        <footer class="sheet-footer">
+          <span id="case-progress"></span>
+          <button id="next-case" class="next-case" type="button"><span id="next-label">Next case</span> <span aria-hidden="true">→</span></button>
+        </footer>
+      </article>
+    </div>
+    <p id="announcement" class="sr-only" role="status"></p>
+  </main>
+  <footer class="frame site-footer"><span>Flight Recorder / Apollo 13</span><a href="https://github.com/lyjlcbhtq/apollo-13-evidence-audit" target="_blank" rel="noopener noreferrer">Audit repository <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
