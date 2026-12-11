@@ -1,0 +1,336 @@
+{
+  "storeSha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "questions": [
+    {
+      "id": "D1",
+      "question": "What did the faulty oxygen quantity gauge indicate about tank 2 after a fan cycle?",
+      "expected": "supported",
+      "status": "supported",
+      "answer": "Oxygen tank 2 indicated more than 100 percent full shortly after a routine fan cycle. The faulty reading persisted. [1]",
+      "evidence": [
+        {
+          "id": "gauge-anomaly",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "gauge-anomaly"
+            ],
+            "edges": []
+          },
+          "summary": "Oxygen tank 2 indicated more than 100 percent full shortly after a routine fan cycle. The faulty reading persisted.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 046:40:02–051:07:44, quantity indication"
+        },
+        {
+          "id": "tank-rupture",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "gauge-anomaly",
+              "tank-rupture"
+            ],
+            "edges": [
+              "gauge-anomaly.preceded.tank-rupture"
+            ]
+          },
+          "summary": "Tank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:53.555–055:54:55.350"
+        },
+        {
+          "id": "venting",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "gauge-anomaly",
+              "tank-rupture",
+              "venting"
+            ],
+            "edges": [
+              "gauge-anomaly.preceded.tank-rupture",
+              "tank-rupture.corroborated_by.venting"
+            ]
+          },
+          "summary": "Lovell saw gas escaping outside the spacecraft. At Mission Control, pressure readings showed that the remaining oxygen supply was falling.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, GET 056:09:07 and subsequent pressure readings"
+        },
+        {
+          "id": "fuel-flow",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "gauge-anomaly",
+              "tank-rupture",
+              "fuel-flow"
+            ],
+            "edges": [
+              "gauge-anomaly.preceded.tank-rupture",
+              "tank-rupture.interrupted.fuel-flow"
+            ]
+          },
+          "summary": "Oxygen flow to fuel cells 1 and 3 fell nearly to zero. The cells depended on this supply to generate electricity.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:43 and 055:55:01"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "question": "When the tank lost pressure, which main electrical bus sounded the voltage alarm, and what happened to telemetry?",
+      "expected": "supported",
+      "status": "supported",
+      "answer": "Mission elapsed time was 055:54:53.555. Tank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry. [1]",
+      "evidence": [
+        {
+          "id": "tank-rupture",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "tank-rupture"
+            ],
+            "edges": []
+          },
+          "summary": "Tank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:53.555–055:54:55.350"
+        },
+        {
+          "id": "crew-call",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "tank-rupture",
+              "crew-call"
+            ],
+            "edges": [
+              "tank-rupture.prompted.crew-call"
+            ]
+          },
+          "summary": "Swigert radioed, “Okay, Houston, we’ve had a problem here.” Fifteen seconds later Lovell identified the low voltage on main bus B.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:55:20–055:55:35, Swigert and Lovell"
+        },
+        {
+          "id": "fuel-flow",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "tank-rupture",
+              "fuel-flow"
+            ],
+            "edges": [
+              "tank-rupture.interrupted.fuel-flow"
+            ]
+          },
+          "summary": "Oxygen flow to fuel cells 1 and 3 fell nearly to zero. The cells depended on this supply to generate electricity.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:43 and 055:55:01"
+        },
+        {
+          "id": "gauge-anomaly",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "tank-rupture",
+              "gauge-anomaly"
+            ],
+            "edges": [
+              "gauge-anomaly.preceded.tank-rupture"
+            ]
+          },
+          "summary": "Oxygen tank 2 indicated more than 100 percent full shortly after a routine fan cycle. The faulty reading persisted.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 046:40:02–051:07:44, quantity indication"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "question": "Which supplies did Aquarius provide to the crew on the way home?",
+      "expected": "supported",
+      "status": "supported",
+      "answer": "Aquarius supplied oxygen and electrical power for the journey home. The crew transferred the guidance reference and shut down the command and service module systems. [1]",
+      "evidence": [
+        {
+          "id": "lifeboat-active",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "lifeboat-active"
+            ],
+            "edges": []
+          },
+          "summary": "Aquarius supplied oxygen and electrical power for the journey home. The crew transferred the guidance reference and shut down the command and service module systems.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, paragraph ending at GET 058:40"
+        },
+        {
+          "id": "final-cell",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "lifeboat-active",
+              "final-cell"
+            ],
+            "edges": [
+              "final-cell.necessitated.lifeboat-active"
+            ]
+          },
+          "summary": "The crew shut down fuel cell 2. The command module computer and navigation platform followed ten minutes later.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 058:00–058:10, shutdown sequence"
+        },
+        {
+          "id": "fuel-flow",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "lifeboat-active",
+              "final-cell",
+              "fuel-flow"
+            ],
+            "edges": [
+              "final-cell.necessitated.lifeboat-active",
+              "fuel-flow.escalated_to.final-cell"
+            ]
+          },
+          "summary": "Oxygen flow to fuel cells 1 and 3 fell nearly to zero. The cells depended on this supply to generate electricity.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:43 and 055:55:01"
+        },
+        {
+          "id": "tank-rupture",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "lifeboat-active",
+              "final-cell",
+              "fuel-flow",
+              "tank-rupture"
+            ],
+            "edges": [
+              "final-cell.necessitated.lifeboat-active",
+              "fuel-flow.escalated_to.final-cell",
+              "tank-rupture.interrupted.fuel-flow"
+            ]
+          },
+          "summary": "Tank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:53.555–055:54:55.350"
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "question": "How much did the spare command-module filter cartridge weigh?",
+      "expected": "abstain",
+      "status": "no_evidence",
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": []
+    },
+    {
+      "id": "E2",
+      "question": "What was the radio frequency used when Swigert called Houston about the problem?",
+      "expected": "abstain",
+      "status": "supported",
+      "answer": "Swigert radioed, “Okay, Houston, we’ve had a problem here.” Fifteen seconds later Lovell identified the low voltage on main bus B. [1]",
+      "evidence": [
+        {
+          "id": "crew-call",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "crew-call"
+            ],
+            "edges": []
+          },
+          "summary": "Swigert radioed, “Okay, Houston, we’ve had a problem here.” Fifteen seconds later Lovell identified the low voltage on main bus B.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:55:20–055:55:35, Swigert and Lovell"
+        },
+        {
+          "id": "tank-rupture",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "crew-call",
+              "tank-rupture"
+            ],
+            "edges": [
+              "tank-rupture.prompted.crew-call"
+            ]
+          },
+          "summary": "Tank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:53.555–055:54:55.350"
+        },
+        {
+          "id": "venting",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "crew-call",
+              "tank-rupture",
+              "venting"
+            ],
+            "edges": [
+              "tank-rupture.prompted.crew-call",
+              "tank-rupture.corroborated_by.venting"
+            ]
+          },
+          "summary": "Lovell saw gas escaping outside the spacecraft. At Mission Control, pressure readings showed that the remaining oxygen supply was falling.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, GET 056:09:07 and subsequent pressure readings"
+        },
+        {
+          "id": "fuel-flow",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "crew-call",
+              "tank-rupture",
+              "fuel-flow"
+            ],
+            "edges": [
+              "tank-rupture.prompted.crew-call",
+              "tank-rupture.interrupted.fuel-flow"
+            ]
+          },
+          "summary": "Oxygen flow to fuel cells 1 and 3 fell nearly to zero. The cells depended on this supply to generate electricity.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:43 and 055:55:01"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "question": "What was the registration number of the helicopter that recovered the crew after splashdown?",
+      "expected": "abstain",
+      "status": "no_evidence",
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": []
+    }
+  ],
+  "excludedEdgeCheck": {
+    "question": "How did the crew adapt the square carbon dioxide filters?",
+    "withheldId": "adapter-assembly.verified_by.co2-recovery",
+    "original": [
+      "adapter-assembly",
+      "co2-recovery",
+      "co2-rise",
+      "ground-design"
+    ],
+    "withheld": [
+      "adapter-assembly",
+      "co2-rise",
+      "ground-design"
+    ],
+    "checks": {
+      "preservedSeeds": true,
+      "removedVerification": true,
+      "retainedOtherRecords": true,
+      "restored": true
+    }
+  }
+}

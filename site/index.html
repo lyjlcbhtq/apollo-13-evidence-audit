@@ -26,9 +26,16 @@
   <main class="frame">
     <section class="overview" aria-labelledby="page-title">
       <div class="intro">
-        <p class="eyebrow">Recorded runs <span aria-hidden="true">/</span> <time datetime="2026-12-10">10 December 2026</time></p>
+        <p class="eyebrow">Recorded runs <span aria-hidden="true">/</span> December 2026</p>
         <h1 id="page-title">Evidence audit</h1>
-        <p>Review six answers from the Apollo&nbsp;13 mission archive. Check the source, make your call, then compare it with the reference verdict.</p>
+        <p>Can the archive name the astronaut who took the photograph? Compare two runs on the same six questions and judge what each citation supports.</p>
+        <div class="run-picker">
+          <label for="audit-run">Recorded version</label>
+          <select id="audit-run">
+            <option value="revised" selected>11 Dec · Revised workbench</option>
+            <option value="first">10 Dec · First submission</option>
+          </select>
+        </div>
       </div>
       <div class="results" aria-label="Retriever results">
         <div class="metric"><span class="metric-label">Overall passes</span><strong id="overall">—</strong><span class="meter" aria-hidden="true"><i></i></span></div>
@@ -53,9 +60,10 @@
           <div>
             <p>The six questions were frozen before the first run. Their authors had access to the mission archive and the earlier tests.</p>
             <p>A factual answer had to state every requested fact and cite supporting evidence. When the archive lacked a detail, the answer had to say so explicitly.</p>
-            <p>The reference verdicts come from an AI-assisted review using that rubric. This audit replays the published deterministic retriever’s answers.</p>
+            <p>The two versions used the same case file. The revised engine had access to the six original questions during development. Both sets of verdicts use the same rubric.</p>
             <a href="../FROZEN_QUESTIONS.json">Frozen questions</a>
-            <a href="./receipts.json">Raw receipts</a>
+            <a id="raw-receipts" href="./revised-receipts.json">Receipts for this version</a>
+            <a href="https://github.com/lyjlcbhtq/apollo-13-evidence-audit/blob/main/DEC11_REVIEW.md">Independent question results</a>
           </div>
         </details>
       </aside>

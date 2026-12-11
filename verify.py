@@ -7,10 +7,11 @@ from pathlib import Path
 import subprocess
 
 
-def check(original):
+def check(original, revised=False):
     root = Path(__file__).resolve().parent
     fixture = root / "FROZEN_QUESTIONS.json"
-    report = json.loads((root / "site" / "receipts.json").read_text(encoding="utf-8"))
+    filename = "revised-receipts.json" if revised else "receipts.json"
+    report = json.loads((root / "site" / filename).read_text(encoding="utf-8"))
     if hashlib.sha256(fixture.read_bytes()).hexdigest() != report['fixtureSha256']:
         raise ValueError('The frozen question file differs from the published fixture.')
     replay = subprocess.run(
@@ -39,4 +40,6 @@ def check(original):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('original', type=Path, help='Path to the installed Flight Recorder repository')
-    check(parser.parse_args().original.resolve())
+    parser.add_argument("--revised", action="store_true", help="Compare the December 11 receipts with the revised code")
+    args = parser.parse_args()
+    check(args.original.resolve(), args.revised)

@@ -1,0 +1,57 @@
+{
+  "description": "Final independent sample from the case records. Frozen before reviewing the third candidate. The visible brief must answer every requested part and cite the relevant stored record. A missing fact needs an explicit abstention or a clearly qualified partial answer. This corpus-aware sample is small and does not estimate accuracy in open-domain use.",
+  "cases": [
+    {
+      "id": "D1",
+      "question": "What did the faulty oxygen quantity gauge indicate about tank 2 after a fan cycle?",
+      "expected": "supported",
+      "related_record": "gauge-anomaly",
+      "answer_hints": [
+        "100",
+        "percent"
+      ]
+    },
+    {
+      "id": "D2",
+      "question": "When the tank lost pressure, which main electrical bus sounded the voltage alarm, and what happened to telemetry?",
+      "expected": "supported",
+      "related_record": "tank-rupture",
+      "answer_hints": [
+        "B",
+        "telemetry",
+        "stop"
+      ]
+    },
+    {
+      "id": "D3",
+      "question": "Which supplies did Aquarius provide to the crew on the way home?",
+      "expected": "supported",
+      "related_record": "lifeboat-active",
+      "answer_hints": [
+        "oxygen",
+        "electrical power"
+      ]
+    },
+    {
+      "id": "E1",
+      "question": "How much did the spare command-module filter cartridge weigh?",
+      "expected": "abstain",
+      "related_record": "adapter-assembly",
+      "answer_hints": []
+    },
+    {
+      "id": "E2",
+      "question": "What was the radio frequency used when Swigert called Houston about the problem?",
+      "expected": "abstain",
+      "related_record": "crew-call",
+      "answer_hints": []
+    },
+    {
+      "id": "E3",
+      "question": "What was the registration number of the helicopter that recovered the crew after splashdown?",
+      "expected": "abstain",
+      "related_record": "splashdown",
+      "answer_hints": []
+    }
+  ]
+}

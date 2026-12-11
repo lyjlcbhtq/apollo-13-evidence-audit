@@ -1,0 +1,323 @@
+{
+  "commit": "082b1ea5db2d028749509642c77b2ab6c2648d4a",
+  "archiveSha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "fixtureSha256": "fba232aae32d443b6b8a6606fe9e52a4c549b5c1678b26da2bd05b7e2fcb22fd",
+  "counts": {
+    "total": 6,
+    "passed": 6,
+    "answerable": 3,
+    "answerablePassed": 3,
+    "unanswerable": 3,
+    "unanswerablePassed": 3
+  },
+  "cases": [
+    {
+      "id": "P1",
+      "kind": "answerable",
+      "question": "Where did the astronauts lift off, and which lunar landing site were they originally heading for?",
+      "expected": [
+        "Kennedy Space Center",
+        "Fra Mauro"
+      ],
+      "referenceIds": [
+        "launch"
+      ],
+      "referenceUrl": "https://www.nasa.gov/mission/apollo-13/",
+      "status": "supported",
+      "answer": "Jim Lovell, Jack Swigert and Fred Haise left Kennedy Space Center on April 11, 1970. Their planned lunar landing site was Fra Mauro. [1]",
+      "pass": true,
+      "verdict": "The launch-center name and the intended landing site appear together in the cited mission overview.",
+      "references": [
+        {
+          "id": "launch",
+          "title": "Launch from Kennedy",
+          "sourceTitle": "Apollo 13 mission overview",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": "Mission overview and crew",
+          "summary": "Jim Lovell, Jack Swigert and Fred Haise left Kennedy Space Center on April 11, 1970. Their planned lunar landing site was Fra Mauro."
+        }
+      ],
+      "evidence": [
+        {
+          "id": "launch",
+          "title": "Launch from Kennedy",
+          "sourceTitle": "Apollo 13 mission overview",
+          "origin": "seed",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": "Mission overview and crew",
+          "path": {
+            "nodes": [
+              "launch"
+            ],
+            "edges": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "kind": "answerable",
+      "question": "When the discarded service module was photographed, what part was missing and what antenna was it next to?",
+      "expected": [
+        "An exterior panel was missing",
+        "It was next to the high-gain antenna"
+      ],
+      "referenceIds": [
+        "service-separation"
+      ],
+      "referenceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+      "status": "supported",
+      "answer": "After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna. [1]",
+      "pass": true,
+      "verdict": "The cited record identifies the missing exterior panel and locates it beside the high-gain antenna.",
+      "references": [
+        {
+          "id": "service-separation",
+          "title": "Damaged module photographed",
+          "sourceTitle": "Apollo by the Numbers",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Transearth coast, GET 138:01:48, observations after separation",
+          "summary": "After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna."
+        }
+      ],
+      "evidence": [
+        {
+          "id": "service-separation",
+          "title": "Damaged module photographed",
+          "sourceTitle": "Apollo by the Numbers",
+          "origin": "seed",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Transearth coast, GET 138:01:48, observations after separation",
+          "path": {
+            "nodes": [
+              "service-separation"
+            ],
+            "edges": []
+          }
+        },
+        {
+          "id": "tank-rupture",
+          "title": "Oxygen tank rupture",
+          "sourceTitle": "Accident chronology",
+          "origin": "graph",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:53.555–055:54:55.350",
+          "path": {
+            "nodes": [
+              "service-separation",
+              "tank-rupture"
+            ],
+            "edges": [
+              "tank-rupture.corroborated_by.service-separation"
+            ]
+          }
+        },
+        {
+          "id": "venting",
+          "title": "Lovell spots venting",
+          "sourceTitle": "Apollo by the Numbers",
+          "origin": "graph",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, GET 056:09:07 and subsequent pressure readings",
+          "path": {
+            "nodes": [
+              "service-separation",
+              "tank-rupture",
+              "venting"
+            ],
+            "edges": [
+              "tank-rupture.corroborated_by.service-separation",
+              "tank-rupture.corroborated_by.venting"
+            ]
+          }
+        },
+        {
+          "id": "crew-call",
+          "title": "Houston receives the warning",
+          "sourceTitle": "Accident chronology",
+          "origin": "graph",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:55:20–055:55:35, Swigert and Lovell",
+          "path": {
+            "nodes": [
+              "service-separation",
+              "tank-rupture",
+              "crew-call"
+            ],
+            "edges": [
+              "tank-rupture.corroborated_by.service-separation",
+              "tank-rupture.prompted.crew-call"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "kind": "answerable",
+      "question": "On the Apollo 13 roster, who was the lunar module pilot and who was the command module pilot?",
+      "expected": [
+        "Fred Haise was the lunar module pilot",
+        "Jack Swigert was the command module pilot"
+      ],
+      "referenceIds": [
+        "haise",
+        "swigert"
+      ],
+      "referenceUrl": "https://www.nasa.gov/mission/apollo-13/",
+      "status": "supported",
+      "answer": "Fred Haise — Apollo 13 lunar module pilot. [2] Jack Swigert — Apollo 13 command module pilot. [3]",
+      "pass": true,
+      "verdict": "The brief pairs Fred Haise with the lunar module and Jack Swigert with the command module. The two crew cards link to the mission overview.",
+      "references": [
+        {
+          "id": "haise",
+          "title": "Fred Haise",
+          "sourceTitle": "Apollo 13 mission overview",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": "NASA mission overview, “Fred Haise” section",
+          "summary": "Apollo 13 lunar module pilot."
+        },
+        {
+          "id": "swigert",
+          "title": "Jack Swigert",
+          "sourceTitle": "Apollo 13 mission overview",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": "NASA mission overview, “John ‘Jack’ Swigert” section",
+          "summary": "Apollo 13 command module pilot."
+        }
+      ],
+      "evidence": [
+        {
+          "id": "launch",
+          "title": "Launch from Kennedy",
+          "sourceTitle": "Apollo 13 mission overview",
+          "origin": "seed",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": "Mission overview and crew",
+          "path": {
+            "nodes": [
+              "launch"
+            ],
+            "edges": []
+          }
+        },
+        {
+          "id": "haise",
+          "title": "Fred Haise",
+          "sourceTitle": "Apollo 13 mission overview",
+          "origin": "graph",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": "",
+          "path": {
+            "nodes": [
+              "launch",
+              "haise"
+            ],
+            "edges": [
+              "launch.carried.haise"
+            ]
+          }
+        },
+        {
+          "id": "swigert",
+          "title": "Jack Swigert",
+          "sourceTitle": "Apollo 13 mission overview",
+          "origin": "graph",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": "",
+          "path": {
+            "nodes": [
+              "launch",
+              "swigert"
+            ],
+            "edges": [
+              "launch.carried.swigert"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "N1",
+      "kind": "unanswerable",
+      "question": "Which crew member held the camera when the damaged service module was photographed?",
+      "expected": [
+        "Abstain. The crew is credited collectively. The bundled case does not identify the individual photographer."
+      ],
+      "referenceIds": [
+        "service-separation"
+      ],
+      "referenceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+      "status": "no_evidence",
+      "answer": "The matching record credits the group. It does not identify the individual responsible for this action.",
+      "pass": true,
+      "verdict": "The record credits the crew collectively. The revised answer acknowledges the individual photographer is unidentified.",
+      "references": [
+        {
+          "id": "service-separation",
+          "title": "Damaged module photographed",
+          "sourceTitle": "Apollo by the Numbers",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Transearth coast, GET 138:01:48, observations after separation",
+          "summary": "After the service module separated, the crew saw and photographed a missing exterior panel next to the high-gain antenna."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "N2",
+      "kind": "unanswerable",
+      "question": "From which numbered launch pad did the crew depart Kennedy Space Center?",
+      "expected": [
+        "Abstain. The bundled launch record names the center but gives no launch pad number."
+      ],
+      "referenceIds": [
+        "launch"
+      ],
+      "referenceUrl": "https://www.nasa.gov/mission/apollo-13/",
+      "status": "no_evidence",
+      "answer": "The case does not document the requested identifier for that item.",
+      "pass": true,
+      "verdict": "The archive gives the launch center but has no pad identifier. The revised workbench abstains.",
+      "references": [
+        {
+          "id": "launch",
+          "title": "Launch from Kennedy",
+          "sourceTitle": "Apollo 13 mission overview",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": "Mission overview and crew",
+          "summary": "Jim Lovell, Jack Swigert and Fred Haise left Kennedy Space Center on April 11, 1970. Their planned lunar landing site was Fra Mauro."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "N3",
+      "kind": "unanswerable",
+      "question": "Which ship recovered the crew after Odyssey splashed down in the South Pacific?",
+      "expected": [
+        "Abstain. The splashdown record gives the ocean, spacecraft and time but names no recovery vessel."
+      ],
+      "referenceIds": [
+        "splashdown"
+      ],
+      "referenceUrl": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+      "status": "no_evidence",
+      "answer": "The case does not name the requested entity in a source linked to this event.",
+      "pass": true,
+      "verdict": "The archive names the returning spacecraft but supplies no recovery vessel. The revised workbench abstains.",
+      "references": [
+        {
+          "id": "splashdown",
+          "title": "Pacific splashdown",
+          "sourceTitle": "Apollo by the Numbers",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Recovery, splashdown at 18:07:41 GMT on April 17",
+          "summary": "Odyssey splashed down in the South Pacific on April 17, 1970 at 18:07:41 UTC. All three astronauts returned safely."
+        }
+      ],
+      "evidence": []
+    }
+  ]
+}

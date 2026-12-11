@@ -12,7 +12,9 @@ const caseNames = {
 
 let cases = [];
 let selected = 0;
-const reviews = new Map();
+const savedReviews = { first: new Map(), revised: new Map() };
+let reviews = savedReviews.revised;
+const reports = new Map();
 const caseButtons = [];
 
 function showRatio(id, numerator, denominator) {
@@ -41,7 +43,7 @@ function sourceRow(record, index) {
   link.textContent = record.sourceTitle;
   const pointer = document.createElement("span");
   pointer.className = "source-locator";
-  pointer.textContent = record.title + " · " + record.locator;
+  pointer.textContent = [record.title, record.locator].filter(Boolean).join(" · ");
   info.append(link, pointer);
   row.append(info);
   return row;
@@ -165,26 +167,39 @@ compactLayout.addEventListener("change", setIndexLayout);
 setIndexLayout();
 
 async function loadAudit() {
+  const version = element("audit-run").value;
+  const filename = version === "first" ? "./receipts.json" : "./revised-receipts.json";
+  element("audit").hidden = true;
+  element("load-state").hidden = false;
   element("retry").hidden = true;
   element("load-text").textContent = "Opening recorded answers…";
   try {
-    const response = await fetch(new URL("./receipts.json", import.meta.url));
-    if (!response.ok) throw new Error("Receipts unavailable");
-    const data = await response.json();
+    if (!reports.has(version)) {
+      const response = await fetch(new URL(filename, import.meta.url));
+      if (!response.ok) throw new Error("Receipts unavailable");
+      reports.set(version, await response.json());
+    }
+    if (element("audit-run").value !== version) return;
+    const data = reports.get(version);
     if (!Array.isArray(data.cases) || !data.cases.length) throw new Error("Empty audit");
     const {counts} = data;
     cases = data.cases;
+    reviews = savedReviews[version];
+    element("raw-receipts").href = filename;
     showRatio("overall", counts.passed, counts.total);
     showRatio("factual", counts.answerablePassed, counts.answerable);
     showRatio("abstentions", counts.unanswerablePassed, counts.unanswerable);
     populateIndex();
-    displayCase(0);
+    displayCase(Math.min(selected, cases.length - 1));
     element("audit").hidden = false;
     element("load-state").hidden = true;
   } catch {
+    if (element("audit-run").value !== version) return;
+    reports.delete(version);
     element("load-text").textContent = "The recorded answers could not be opened.";
     element("retry").hidden = false;
   }
 }
 element("retry").addEventListener("click", loadAudit);
+element("audit-run").addEventListener("change", loadAudit);
 loadAudit();

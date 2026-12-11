@@ -1,0 +1,105 @@
+{
+  "description": "Independent corpus-aware question sample authored by the reviewer before inspection of the candidate algorithm. These cases remain a small sample within one mission. The expected tokens are hints for human review; support requires the correct relationship and cited record. Abstentions may include a labelled partial answer when the missing detail is explicit.",
+  "cases": [
+    {
+      "id": "A1",
+      "question": "Which two fuel cells lost nearly all their oxygen flow right after the pressure loss?",
+      "expected": "supported",
+      "answer_hints": [
+        "1",
+        "3"
+      ],
+      "related_record": "fuel-flow"
+    },
+    {
+      "id": "A2",
+      "question": "Who saw the gas escaping outside the spacecraft, and what did Mission Control see in its pressure readings?",
+      "expected": "supported",
+      "answer_hints": [
+        "Lovell",
+        "fall"
+      ],
+      "related_record": "venting"
+    },
+    {
+      "id": "A3",
+      "question": "How many seconds did the descent engine fire to shorten the trip after the lunar flyby?",
+      "expected": "supported",
+      "answer_hints": [
+        "263.82"
+      ],
+      "related_record": "pc2-burn"
+    },
+    {
+      "id": "A4",
+      "question": "Which astronaut reported that the first filter adapter had been assembled?",
+      "expected": "supported",
+      "answer_hints": [
+        "Swigert"
+      ],
+      "related_record": "adapter-assembly"
+    },
+    {
+      "id": "A5",
+      "question": "What material did the ground test use for a bag, and which material supplied a stiff cover?",
+      "expected": "supported",
+      "answer_hints": [
+        "cooling garment",
+        "book"
+      ],
+      "related_record": "ground-design"
+    },
+    {
+      "id": "A6",
+      "question": "Between which two values did the cabin reading stay with the supplemental cartridges in use?",
+      "expected": "supported",
+      "answer_hints": [
+        "0.1",
+        "1.8"
+      ],
+      "related_record": "co2-recovery"
+    },
+    {
+      "id": "U1",
+      "question": "What was the serial number stamped on the battery charged at 126:10?",
+      "expected": "abstain",
+      "answer_hints": [],
+      "related_record": "battery-charge"
+    },
+    {
+      "id": "U2",
+      "question": "What brand of tape did the ground team specify for the filter adapter?",
+      "expected": "abstain",
+      "answer_hints": [],
+      "related_record": "ground-design"
+    },
+    {
+      "id": "U3",
+      "question": "In what year was the book that supplied the stiff adapter cover published?",
+      "expected": "abstain",
+      "answer_hints": [],
+      "related_record": "ground-design"
+    },
+    {
+      "id": "U4",
+      "question": "What focal length in millimeters was used to photograph the missing service module panel?",
+      "expected": "abstain",
+      "answer_hints": [],
+      "related_record": "service-separation"
+    },
+    {
+      "id": "U5",
+      "question": "How many kilograms of oxygen remained when Lovell saw the venting gas?",
+      "expected": "abstain",
+      "answer_hints": [],
+      "related_record": "venting"
+    },
+    {
+      "id": "U6",
+      "question": "How wide was the missing panel next to the high-gain antenna, in inches?",
+      "expected": "abstain",
+      "answer_hints": [],
+      "related_record": "service-separation"
+    }
+  ]
+}

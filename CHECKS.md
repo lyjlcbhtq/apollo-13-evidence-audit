@@ -20,3 +20,7 @@ node ../relate-hackathon/reviews/replay_questions.mjs FROZEN_QUESTIONS.json
 ```
 
 Frozen fixture SHA-256 is `fba232aae32d443b6b8a6606fe9e52a4c549b5c1678b26da2bd05b7e2fcb22fd`. The replay reported archive SHA-256 `7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258`.
+
+## December 11 follow-up
+
+The shipping revision passed the same six questions after development feedback. Its last independent set scored 5/6. These scores use the same archive and the same evidence standard. The historical 1/6 result above remains reproducible by checking out the linked original revision. [Compare the two recorded runs](https://lyjlcbhtq.github.io/apollo-13-evidence-audit/site/) · [Independent samples, full receipts and remaining failure](DEC11_REVIEW.md)

@@ -28,6 +28,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 3; padding: .65rem 1rem; background: var(--paper); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 .frame { width: min(100% - 80px, 1232px); margin-inline: auto; }
+.run-picker { display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; margin-top: 1rem; }
+.run-picker label { font-size: .875rem; font-weight: 600; }
+.run-picker select { min-height: 44px; max-width: 100%; padding: .4rem .55rem; border: 1px solid #85978b; background: var(--paper); color: var(--teal); font: inherit; border-radius: 4px; }
 .masthead { border-bottom: 1px solid #c9cec2; background: #f8f7f1; }
 .masthead-inner { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; }
