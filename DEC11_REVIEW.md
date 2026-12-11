@@ -1,5 +1,9 @@
 # Apollo 13 evidence audit · independent review, December 11
 
+**11:16 revision and fourth frozen set.** The later revision declines the missing radio frequency and passes all 26 questions from the first three independent sets when replayed as known regressions. On a further eight questions frozen before evaluation, it passed **7/8**. The preceding public build also passed **7/8** on that same set. Both answered three of four factual questions and explicitly declined all four unavailable details. Both missed a two-part request asking how many people used the first air cartridge and for how long. Their briefs gave the three names from the launch roster and omitted the 27 hours in the environmental-control source. That answer earned zero credit. The new question bytes have SHA-256 `f4d021ec9f26d601d9fc1e645b3c327690ef5ce9e0a1d8b9c5fc41a845266be5`. [Frozen set](runs/2026-12-11/round4-questions.json) · [Preceding production engine](runs/2026-12-11/round4-before-polish.json) · [Later production engine](runs/2026-12-11/round4-final.json)
+
+## Earlier release and first three sets
+
 The revised workbench answers the six original questions, up from one. On the last six questions, which the developer had never seen, it answered all three factual questions and abstained on two of the three unavailable details. The remaining failure matters in practice. When asked for the **radio frequency** of Swigert’s call to Houston, the workbench quoted the call and marked it supported. The case contains no frequency.
 
 [Compare the two runs in the browser](https://lyjlcbhtq.github.io/apollo-13-evidence-audit/site/) · [Run the workbench](https://lyjlcbhtq.github.io/apollo-13-flight-recorder/) · [Original revision](https://github.com/lyjlcbhtq/apollo-13-flight-recorder/tree/c6bc0407abaa25f0d21d0be9dff91e16a8702530) · [Revised engine](https://github.com/lyjlcbhtq/apollo-13-flight-recorder/tree/082b1ea5db2d028749509642c77b2ab6c2648d4a)

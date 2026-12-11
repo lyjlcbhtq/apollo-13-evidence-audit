@@ -1,0 +1,71 @@
+{
+  "description": "Final polishing audit. Frozen by the session lead before inspecting or receiving the next candidate. Four complete sourced answers and four unavailable details; a partial answer requires an explicit boundary. The investigator and test writers had seen the same curated archive, but the developer did not receive these wordings.",
+  "cases": [
+    {
+      "id": "F1",
+      "question": "How many crew members used the first lunar-module air cartridge, and for roughly how long?",
+      "expected": "supported",
+      "related_record": "co2-rise",
+      "answer_hints": [
+        "three crew members",
+        "27 hours"
+      ]
+    },
+    {
+      "id": "F2",
+      "question": "What happened to the command module computer ten minutes after the last fuel cell was shut down?",
+      "expected": "supported",
+      "related_record": "final-cell",
+      "answer_hints": [
+        "computer",
+        "shutdown (ten minutes after fuel cell 2)"
+      ]
+    },
+    {
+      "id": "F3",
+      "question": "Why keep Aquarius attached until about seventy minutes before entry?",
+      "expected": "supported",
+      "related_record": "lunar-jettison",
+      "answer_hints": [
+        "conserve Odyssey's electrical supply"
+      ]
+    },
+    {
+      "id": "F4",
+      "question": "Which lunar landing site had the three astronauts originally set out for?",
+      "expected": "supported",
+      "related_record": "launch",
+      "answer_hints": [
+        "Fra Mauro"
+      ]
+    },
+    {
+      "id": "G1",
+      "question": "How many turns of tape were wrapped around the improvised filter connection?",
+      "expected": "abstain",
+      "related_record": "ground-design",
+      "answer_hints": []
+    },
+    {
+      "id": "G2",
+      "question": "How many volts did Odyssey receive from Aquarius when power began flowing at 112:05?",
+      "expected": "abstain",
+      "related_record": "battery-charge",
+      "answer_hints": []
+    },
+    {
+      "id": "G3",
+      "question": "What was the orbital altitude in miles when the descent engine fired for 34.23 seconds?",
+      "expected": "abstain",
+      "related_record": "free-return-burn",
+      "answer_hints": []
+    },
+    {
+      "id": "G4",
+      "question": "Which astronaut took the first photograph of the damaged panel, and what frame number was it?",
+      "expected": "abstain",
+      "related_record": "service-separation",
+      "answer_hints": []
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "storeSha256": "7cceaeac99a2182505392f02a5b5aaf8b688414d1d544e8faca1f38189a96258",
+  "questions": [
+    {
+      "id": "F1",
+      "question": "How many crew members used the first lunar-module air cartridge, and for roughly how long?",
+      "expected": "supported",
+      "status": "supported",
+      "answer": "This flight record links 3 crew members. Fred Haise [2], Jim Lovell [3], Jack Swigert [4].",
+      "evidence": [
+        {
+          "id": "launch",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "launch"
+            ],
+            "edges": []
+          },
+          "summary": "Jim Lovell, Jack Swigert and Fred Haise left Kennedy Space Center on April 11, 1970. Their planned lunar landing site was Fra Mauro.",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": "Mission overview and crew"
+        },
+        {
+          "id": "haise",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "launch",
+              "haise"
+            ],
+            "edges": [
+              "launch.carried.haise"
+            ]
+          },
+          "summary": "Apollo 13 lunar module pilot.",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": ""
+        },
+        {
+          "id": "lovell",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "launch",
+              "lovell"
+            ],
+            "edges": [
+              "launch.carried.lovell"
+            ]
+          },
+          "summary": "Apollo 13 commander.",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": ""
+        },
+        {
+          "id": "swigert",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "launch",
+              "swigert"
+            ],
+            "edges": [
+              "launch.carried.swigert"
+            ]
+          },
+          "summary": "Apollo 13 command module pilot.",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": ""
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "question": "What happened to the command module computer ten minutes after the last fuel cell was shut down?",
+      "expected": "supported",
+      "status": "supported",
+      "answer": "The crew shut down fuel cell 2. The command module computer and navigation platform followed ten minutes later. [1]",
+      "evidence": [
+        {
+          "id": "final-cell",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "final-cell"
+            ],
+            "edges": []
+          },
+          "summary": "The crew shut down fuel cell 2. The command module computer and navigation platform followed ten minutes later.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 058:00–058:10, shutdown sequence"
+        },
+        {
+          "id": "fuel-flow",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "final-cell",
+              "fuel-flow"
+            ],
+            "edges": [
+              "fuel-flow.escalated_to.final-cell"
+            ]
+          },
+          "summary": "Oxygen flow to fuel cells 1 and 3 fell nearly to zero. The cells depended on this supply to generate electricity.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:43 and 055:55:01"
+        },
+        {
+          "id": "lifeboat-active",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "final-cell",
+              "lifeboat-active"
+            ],
+            "edges": [
+              "final-cell.necessitated.lifeboat-active"
+            ]
+          },
+          "summary": "Aquarius supplied oxygen and electrical power for the journey home. The crew transferred the guidance reference and shut down the command and service module systems.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Translunar coast, paragraph ending at GET 058:40"
+        },
+        {
+          "id": "tank-rupture",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "final-cell",
+              "fuel-flow",
+              "tank-rupture"
+            ],
+            "edges": [
+              "fuel-flow.escalated_to.final-cell",
+              "tank-rupture.interrupted.fuel-flow"
+            ]
+          },
+          "summary": "Tank 2 lost pressure as a voltage alarm sounded on main bus B. At the same moment the spacecraft briefly stopped sending telemetry.",
+          "url": "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+          "locator": "GET 055:54:53.555–055:54:55.350"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "question": "Why keep Aquarius attached until about seventy minutes before entry?",
+      "expected": "supported",
+      "status": "supported",
+      "answer": "Power flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10. [4] Odyssey returned to full power about two and a half hours before atmospheric entry. Its computer and guidance platform were aligned for the final approach. [2] The crew held on to Aquarius until roughly seventy minutes before entry to conserve Odyssey’s electrical supply. Pressure in the tunnel separated the vehicles. [1]",
+      "evidence": [
+        {
+          "id": "lunar-jettison",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "lunar-jettison"
+            ],
+            "edges": []
+          },
+          "summary": "The crew held on to Aquarius until roughly seventy minutes before entry to conserve Odyssey’s electrical supply. Pressure in the tunnel separated the vehicles.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Transearth coast, GET 141:30:00.2"
+        },
+        {
+          "id": "cm-restart",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "lunar-jettison",
+              "cm-restart"
+            ],
+            "edges": [
+              "cm-restart.preceded.lunar-jettison"
+            ]
+          },
+          "summary": "Odyssey returned to full power about two and a half hours before atmospheric entry. Its computer and guidance platform were aligned for the final approach.",
+          "url": "https://apollojournals.org/afj/ap13fj/pdf/a13-mission-report-197007.pdf#page=81",
+          "locator": "§8.9.5 Command Module Activation, printed p. 8-16"
+        },
+        {
+          "id": "splashdown",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "lunar-jettison",
+              "splashdown"
+            ],
+            "edges": [
+              "lunar-jettison.preceded.splashdown"
+            ]
+          },
+          "summary": "Odyssey splashed down in the South Pacific on April 17, 1970 at 18:07:41 UTC. All three astronauts returned safely.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13a_Summary.htm",
+          "locator": "Recovery, splashdown at 18:07:41 GMT on April 17"
+        },
+        {
+          "id": "battery-charge",
+          "why": "graph",
+          "path": {
+            "nodes": [
+              "lunar-jettison",
+              "cm-restart",
+              "battery-charge"
+            ],
+            "edges": [
+              "cm-restart.preceded.lunar-jettison",
+              "battery-charge.enabled.cm-restart"
+            ]
+          },
+          "summary": "Power flowed from Aquarius to Odyssey at 112:05. Charging of battery A began fifteen minutes later, with battery B following at 126:10.",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_13h_Timeline.htm",
+          "locator": "GET 112:05–128:10, power transfer and battery charging"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "question": "Which lunar landing site had the three astronauts originally set out for?",
+      "expected": "supported",
+      "status": "supported",
+      "answer": "Jim Lovell, Jack Swigert and Fred Haise left Kennedy Space Center on April 11, 1970. Their planned lunar landing site was Fra Mauro. [1]",
+      "evidence": [
+        {
+          "id": "launch",
+          "why": "seed",
+          "path": {
+            "nodes": [
+              "launch"
+            ],
+            "edges": []
+          },
+          "summary": "Jim Lovell, Jack Swigert and Fred Haise left Kennedy Space Center on April 11, 1970. Their planned lunar landing site was Fra Mauro.",
+          "url": "https://www.nasa.gov/mission/apollo-13/",
+          "locator": "Mission overview and crew"
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "question": "How many turns of tape were wrapped around the improvised filter connection?",
+      "expected": "abstain",
+      "status": "no_evidence",
+      "answer": "No cited passage establishes the requested count of those objects.",
+      "evidence": []
+    },
+    {
+      "id": "G2",
+      "question": "How many volts did Odyssey receive from Aquarius when power began flowing at 112:05?",
+      "expected": "abstain",
+      "status": "no_evidence",
+      "answer": "No cited passage establishes the requested voltage for that subject.",
+      "evidence": []
+    },
+    {
+      "id": "G3",
+      "question": "What was the orbital altitude in miles when the descent engine fired for 34.23 seconds?",
+      "expected": "abstain",
+      "status": "no_evidence",
+      "answer": "The archive does not provide enough evidence to answer this question.",
+      "evidence": []
+    },
+    {
+      "id": "G4",
+      "question": "Which astronaut took the first photograph of the damaged panel, and what frame number was it?",
+      "expected": "abstain",
+      "status": "no_evidence",
+      "answer": "The archive does not establish every requested fact. The action is recorded, but its subject does not match the requested detail.",
+      "evidence": []
+    }
+  ],
+  "excludedEdgeCheck": {
+    "question": "How did the crew adapt the square carbon dioxide filters?",
+    "withheldId": "adapter-assembly.verified_by.co2-recovery",
+    "original": [
+      "adapter-assembly",
+      "co2-recovery",
+      "co2-rise",
+      "ground-design"
+    ],
+    "withheld": [
+      "adapter-assembly",
+      "co2-rise",
+      "ground-design"
+    ],
+    "checks": {
+      "preservedSeeds": true,
+      "removedVerification": true,
+      "retainedOtherRecords": true,
+      "restored": true
+    }
+  }
+}
