@@ -3,3 +3,5 @@
 *.html text eol=lf
 *.mjs text eol=lf
 *.css text eol=lf
+# The reviewer froze these exact bytes before evaluating each candidate.
+runs/2026-12-11/*-questions.json -text
